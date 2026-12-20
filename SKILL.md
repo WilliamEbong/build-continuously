@@ -11,6 +11,8 @@ silent guess costs trust. So decide, write the decision down, and keep going.
 
 Several steps below name a companion tool. None is required. If the tool is installed, use it. If it
 is not, do what the step describes by hand and carry on. Never stop a run to ask for a missing tool.
+If no independent reviewer is available, finish the other checks and list the missing review under
+Not done. A review of your own work in the same context does not count.
 
 ## 1. Deepen the brief: deeper, not bigger
 
@@ -40,7 +42,7 @@ more verification. It never means more features.
 - **Three build docs.** These are how the run survives compaction and interruption, and how the user
   sees why things are the way they are. Put them in the project's existing docs folder, or at the
   project root if it has none. If the project already has equivalents, use those instead of creating
-  new ones.
+  new ones. If one of these names holds unrelated material, pick another name and log its path.
   - `BUILD-PLAN.md`: the goal, the deepened brief, the acceptance checks, the ordered steps with their
     status, the review checklist, and the Later list. Update it whenever a step finishes or the plan
     changes.
@@ -59,7 +61,9 @@ more verification. It never means more features.
   plan. Trust the docs over your memory of the conversation. Write a first HANDOFF before building;
   if a doc is missing, read the others and the project's state and rebuild only what is missing.
 - **Git.** If the project is a repo, work on a branch, never the default branch. Make a local commit
-  at each green checkpoint so any step can be undone. Never push, merge or deploy.
+  at each green checkpoint so any step can be undone. Commit only this run's verified
+  changes; leave changes and staging that predate the run as they were, and if you cannot separate
+  them, leave the work uncommitted and say why. Never push, merge or deploy.
 - **Task list.** If your client shows a task list, put the plan in it and keep it current, so the
   user can check progress without a chat check-in.
 - **If your client has the tools** (they may need loading first):

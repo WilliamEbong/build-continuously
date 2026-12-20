@@ -1,6 +1,6 @@
 # Build Continuously
 
-A skill for [Claude Code](https://code.claude.com/docs). Give Claude a task and go away. When you come back, the work is complete and Claude shows you the proof.
+A skill for [Claude Code](https://code.claude.com/docs). Give Claude a task and go away. When you come back, the work is complete and Claude shows you the proof. If something stopped the work, Claude tells you what it needs.
 
 ```
 /build-continuously Add a dark mode switch to the settings page.
@@ -20,7 +20,7 @@ Build Continuously is one file of instructions. It tells Claude how to work when
 - **Claude proves the result.** Before it starts, it writes a list of checks. The work is complete only when each check passes: tests, a build, a screenshot of the real page. "It should work" is not accepted.
 - **Claude does not forget.** It keeps a plan, a log and a handoff note in your project. After a long session it reads them and continues from the correct step.
 - **Claude builds only what you need.** The skill tells it to reuse existing code and write the smallest solution. Extra ideas go on a "Later" list.
-- **A second reviewer checks the work.** A reviewer with no earlier context reads the changes. Claude corrects each confirmed problem.
+- **A second reviewer checks the work.** A reviewer with no earlier context reads the changes. Claude corrects each confirmed problem. If your client cannot start a reviewer, Claude says in the report that the review is missing.
 - **Each error becomes a check.** If an error can occur again, Claude adds a type, a lint rule or a test that prevents it. The review repeats until it finds no important problem, or three times at most.
 - **Claude uses tokens carefully.** A cheaper model does the simple work. The strong model does the design and the review. Claude searches before it reads, and it stops when the checks pass.
 
@@ -32,7 +32,7 @@ Build Continuously is one file of instructions. It tells Claude how to work when
 4. Claude runs the checks and the review.
 5. Claude gives you a report: what it built, the evidence for each check, the decisions you can change, and what is not done.
 
-You read one report at the end. You do not answer questions during the work.
+You read one report at the end. Claude asks you a question during the work only in the four conditions below.
 
 ## Safety limits
 
