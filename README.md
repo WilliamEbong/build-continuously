@@ -38,18 +38,18 @@ You read one report at the end. You do not answer questions during the work.
 
 Claude stops and asks you in these four conditions only:
 
-- The task needs a password, an account or a payment that you did not supply.
-- The task needs an action that you cannot undo or that other persons can see: push, deploy, publish, send, delete data outside the project, or spend money.
-- A requirement is unclear, and an incorrect guess loses most of the work.
-- Three different approaches failed.
+- The task needs a password, an account, a payment or a paid service that you did not supply.
+- The task needs an action that you cannot undo or that other persons can see: push, deploy, publish, send, delete data outside the project, change system or security settings, or spend money.
+- A requirement is unclear, an incorrect guess loses most of the work, and no choice is easy to undo.
+- Claude found the cause of a problem and tried three different solutions. All three failed.
 
 Before it stops, Claude completes all the work that does not depend on the problem. Then it asks all its questions at one time.
 
-In a git project, Claude works on a new branch and makes local commits. It does not push, merge or deploy.
+In a git project, Claude works on a branch that is not the main branch. It makes a local commit each time the checks pass. It does not push, merge or deploy.
 
 ## Install
 
-You need [Claude Code](https://code.claude.com/docs) and [git](https://git-scm.com/downloads).
+You need [Claude Code](https://code.claude.com/docs). [git](https://git-scm.com/downloads) makes the install one command, but you can install without it.
 
 **Mac or Linux.** Open a terminal and run:
 
@@ -65,9 +65,15 @@ git clone https://github.com/WilliamEbong/build-continuously "$HOME\.claude\skil
 
 Then start Claude Code again. The skill is ready.
 
-**No git?** Download [SKILL.md](SKILL.md). Put it in a new folder with this path: `.claude/skills/build-continuously/` in your home folder.
+**No git?**
 
-To get a newer version later, run `git pull` in that folder.
+1. Open [SKILL.md](SKILL.md) and download the file.
+2. Open your home folder.
+3. Make the folder `.claude/skills/build-continuously/`.
+4. Put `SKILL.md` in that folder.
+5. Start Claude Code again.
+
+**To update:** if you used git, run `git pull` in that folder. If you downloaded the file, download the new one and replace the old one.
 
 ## Use it
 
@@ -94,11 +100,11 @@ open it, and set a new password. Old links must stop working after one hour.
 | `SESSION-LOG.md` | One line for each action, decision and failure, with the reason |
 | `HANDOFF.md` | The current state and the next step, for a new session |
 
-If Claude loses its place, tell it: "Read BUILD-PLAN, SESSION-LOG and HANDOFF, then continue."
+If your project already has files for this purpose, Claude uses them. If Claude loses its place, tell it: "Read the plan, the log and the handoff, then continue."
 
 ## Recommended tools
 
-The skill works with no other tools. Each step tells Claude what to do by hand.
+The skill works with no other tools. Each step tells Claude what to do without them. Two features need a client that has them: automatic resume after a usage limit, and a notification when the run ends. Claude can prove a web page works only if it has a browser tool.
 
 The six tools below are recommended. Each one does a step better than Claude does it by hand. Install them one at a time. Start with the first two.
 
@@ -168,7 +174,7 @@ The second command makes a new project folder with the name `my-project`. Use yo
 Yes. For research, a document or a setup, the checks change. Claude compares each claim with its source, or runs the thing it installed.
 
 **Can it break my project?**
-In a git project, all changes are on a new branch, in small commits. You can undo each step. Claude does not push or deploy.
+In a git project, all changes are on a branch that is not the main branch, in local commits. You can undo each step. Claude does not push or deploy.
 
 **How long can a run be?**
 There is no fixed limit. The three files keep the work in order through long sessions. If your plan has a usage limit, the run stops at the limit. Tell Claude to read the three files and continue.
